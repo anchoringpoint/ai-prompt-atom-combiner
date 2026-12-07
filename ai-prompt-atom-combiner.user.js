@@ -1084,40 +1084,52 @@
         el.dispatchEvent(new Event('change', { bubbles: true }));
     }
 
-    function writeToEditor(el, newFullText) {
-        el.focus();
-        if (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') {
-            setNativeValue(el, newFullText);
-            return;
-        }
-        const selection = window.getSelection();
-        const range = document.createRange();
-        range.selectNodeContents(el);
-        selection.removeAllRanges();
-        selection.addRange(range);
-
-        const inserted = document.execCommand('insertText', false, newFullText);
-        if (!inserted) {
-            while (el.firstChild) el.removeChild(el.firstChild);
-            newFullText.split('\n').forEach(line => {
-                const p = document.createElement('p');
-                if (line) p.textContent = line;
-                else p.appendChild(document.createElement('br'));
-                el.appendChild(p);
-            });
-            el.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertText' }));
-        }
-    }
-
-    function readFromEditor(el) {
-        if (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT') {
-            return el.value || '';
-        }
-        return el.innerText || '';
-    }
-
     const ZW_START = '\u200B\u200C\u200B';
     const ZW_END = '\u200B\u200D\u200B';
+
+    function updateContentEditable(el, combined) {
+        const selection = document.getSelection();
+        if (!selection) return;
+
+        el.focus();
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        range.collapse(true);
+
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        const firstText = walker.nextNode();
+        let hasRuleBlock = false;
+        if (firstText?.data.startsWith(ZW_START)) {
+            for (let node = firstText; node; node = walker.nextNode()) {
+                const end = node.data.indexOf(ZW_END);
+                if (end === -1) continue;
+                range.setEnd(node, end + ZW_END.length);
+                hasRuleBlock = true;
+                break;
+            }
+        }
+        if (!combined && !hasRuleBlock) return;
+
+        // Keep the separator inside the marked range so replacing it leaves the draft intact.
+        const text = combined ? `${ZW_START}${combined}\n\n${ZW_END}` : '';
+        selection.removeAllRanges();
+        selection.addRange(range);
+        if (text ? document.execCommand('insertText', false, text) : document.execCommand('delete')) return;
+
+        range.deleteContents();
+        if (text) {
+            const fragment = document.createDocumentFragment();
+            text.split('\n').forEach((line, index) => {
+                if (index) fragment.append(document.createElement('br'));
+                fragment.append(document.createTextNode(line));
+            });
+            range.insertNode(fragment);
+        }
+        el.dispatchEvent(new InputEvent('input', {
+            bubbles: true,
+            inputType: text ? 'insertText' : 'deleteContentBackward'
+        }));
+    }
 
     injectBtn.addEventListener('click', () => {
         const combined = getSelectedCombinedText();
@@ -1127,19 +1139,16 @@
             return;
         }
 
-        let currentText = readFromEditor(inputEl).trim();
-        const blockRegex = new RegExp(`^${ZW_START}[\\s\\S]*?${ZW_END}\\s*`, 'm');
-        currentText = currentText.replace(blockRegex, '').trim();
-
-        if (!combined) {
-            writeToEditor(inputEl, currentText);
+        if (inputEl.tagName !== 'TEXTAREA' && inputEl.tagName !== 'INPUT') {
+            updateContentEditable(inputEl, combined);
             return;
         }
 
-        const ruleBlock = `${ZW_START}${combined}${ZW_END}`;
-        const finalText = currentText ? `${ruleBlock}\n\n${currentText}` : `${ruleBlock}\n\n`;
-
-        writeToEditor(inputEl, finalText);
+        const blockRegex = new RegExp(`^${ZW_START}[\\s\\S]*?${ZW_END}\\s*`);
+        const currentText = inputEl.value.trim().replace(blockRegex, '').trim();
+        const ruleBlock = combined ? `${ZW_START}${combined}${ZW_END}\n\n` : '';
+        inputEl.focus();
+        setNativeValue(inputEl, ruleBlock + currentText);
     });
 
     function ensureMounted() {
