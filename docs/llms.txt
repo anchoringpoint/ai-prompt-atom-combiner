@@ -1,0 +1,16 @@
+# ai-prompt-atom-combiner
+
+> 用于 AI 聊天网页的 Tampermonkey 脚本。勾选组合原子规则与预设，将规则插入草稿并保留原有正文。
+
+匹配域名：chatgpt.com、claude.ai、gemini.google.com、aistudio.google.com、grok.com、www.perplexity.ai、perplexity.ai、copilot.com、copilot.microsoft.com、poe.com、openrouter.ai、chat.deepseek.com、www.kimi.com、kimi.moonshot.cn、www.doubao.com、yuanbao.tencent.com、tongyi.aliyun.com、chat.qwen.ai、chatglm.cn、yiyan.baidu.com、metaso.cn。适合跨站反复组合写作要求、研究规则、输出格式与语言约束。
+
+版本 4.1，MIT，运行环境 支持 Tampermonkey 的桌面浏览器。用户脚本 48,258 byte；域名规则 21 host；平台入口类别 18 category。
+
+先安装 Tampermonkey，再从 Greasy Fork 点击安装脚本；也可打开 GitHub Raw 脚本安装。
+
+## 安装与资料
+
+- [GitHub 项目与完整使用说明](https://github.com/anchoringpoint/ai-prompt-atom-combiner): 源码、权限与安装提示
+- [Greasy Fork 安装](https://greasyfork.org/zh-CN/scripts/609589): 官方发布入口
+- [问题反馈](https://github.com/anchoringpoint/ai-prompt-atom-combiner/issues): 使用问题和故障反馈
+- [GitHub Raw 安装](https://raw.githubusercontent.com/anchoringpoint/ai-prompt-atom-combiner/main/ai-prompt-atom-combiner.user.js): Tampermonkey 脚本

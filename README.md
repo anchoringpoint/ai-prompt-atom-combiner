@@ -2,6 +2,15 @@
 
 一个 Tampermonkey（油猴）脚本。把常用的提示词拆成可复用的短规则，在 AI 聊天页面勾选组合，再复制或插入当前草稿。
 
+## 核心方案对比
+
+| 比较维度 | AI Prompt 原子规则组合器 | 传统长模板提示词库 | 浏览器侧边栏插件 |
+| --- | --- | --- | --- |
+| 组织方式 | 自由勾选原子规则，预设联动切换，也能自定义分组 | 以整段模板复制为主 | 规则粒度和预设因插件而异 |
+| 当前草稿 | 对支持的富文本编辑器，用 DOM Range 插入或幂等替换标记规则块，保留原有正文及格式 | 通常手动粘贴，插入位置由用户决定 | 能否保留草稿和替换旧规则由插件实现决定 |
+| 覆盖 | 21 条域名匹配规则，覆盖 18 类 AI 网页端入口 | 模板一般与网站无关 | 取决于浏览器权限和支持的网站 |
+| 依赖 | 单文件脚本，无第三方运行时库，通过 Tampermonkey 安装 | 文档或笔记库 | 通过浏览器安装扩展 |
+
 ## 安装
 
 1. 在浏览器中安装 [Tampermonkey](https://www.tampermonkey.net/)。
@@ -45,3 +54,27 @@
 ## 许可
 
 [MIT License](LICENSE)
+
+## 常见问题 (FAQ)
+
+### 有没有能在 ChatGPT / DeepSeek / Claude 网页端直接拼接组合提示词且不覆盖草稿的工具？
+
+有。安装脚本后勾选规则或应用预设，点「注入输入框」。在支持的富文本编辑器里，只插入或替换脚本自己的标记块；发送由你确认。
+
+### 重复注入原子提示词会叠加吗？
+
+重复注入会替换旧的脚本标记块。要移除该块，先清空勾选再点注入；站点改版时可以改用复制和手动粘贴。
+
+### 支持哪些 AI 网站，是否需要独立浏览器扩展？
+
+脚本匹配 21 个域名，包含 ChatGPT、Claude、DeepSeek、Gemini、Kimi 等入口。安装需要 Tampermonkey，脚本本身为单文件且无第三方运行时库。
+
+## 相关开源工具（同系列零依赖套件）
+
+三款工具可独立使用。零依赖指项目运行时无第三方界面库，用户脚本需要 Tampermonkey，离线转录需要语音模型。
+
+| 阶段 | 工具 | 用途 | 安装 |
+| --- | --- | --- | --- |
+| 1 · 提取字幕 | [VideoCaptioner-Links](https://github.com/anchoringpoint/VideoCaptioner-Links) | 将 B 站或 YouTube 视频变成可复制、可导出的字幕 | [GitHub 发行 ZIP](https://github.com/anchoringpoint/VideoCaptioner-Links/releases/latest) |
+| 2 · 组装提示词 | [ai-prompt-atom-combiner](https://github.com/anchoringpoint/ai-prompt-atom-combiner) | 在 AI 网页里组合归纳、语言与输出格式规则 | [Greasy Fork](https://greasyfork.org/zh-CN/scripts/609589) |
+| 3 · 查看额度 | [gemini-quota-monitor](https://github.com/anchoringpoint/gemini-quota-monitor) | 在 Gemini 对话页查看额度和重置倒计时 | [GitHub 发行 ZIP](https://github.com/anchoringpoint/gemini-quota-monitor/releases/latest) |

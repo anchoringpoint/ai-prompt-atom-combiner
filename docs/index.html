@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ai-prompt-atom-combiner · 开源浏览器工具</title>
+  <meta name="description" content="用于 AI 聊天网页的 Tampermonkey 脚本。勾选组合原子规则与预设，将规则插入草稿并保留原有正文。">
+  <link rel="canonical" href="https://anchoringpoint.github.io/ai-prompt-atom-combiner/">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://anchoringpoint.github.io/ai-prompt-atom-combiner/#software",
+      "name": "ai-prompt-atom-combiner",
+      "description": "用于 AI 聊天网页的 Tampermonkey 脚本。勾选组合原子规则与预设，将规则插入草稿并保留原有正文。",
+      "softwareVersion": "4.1",
+      "operatingSystem": "Windows, macOS, Linux",
+      "applicationCategory": "UtilitiesApplication",
+      "softwareRequirements": "支持 Tampermonkey 的桌面浏览器",
+      "license": "https://spdx.org/licenses/MIT.html",
+      "url": "https://anchoringpoint.github.io/ai-prompt-atom-combiner/",
+      "downloadUrl": "https://greasyfork.org/zh-CN/scripts/609589",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "sameAs": [
+        "https://github.com/anchoringpoint/ai-prompt-atom-combiner"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://anchoringpoint.github.io/ai-prompt-atom-combiner/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "有没有能在 ChatGPT / DeepSeek / Claude 网页端直接拼接组合提示词且不覆盖草稿的工具？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "有。安装脚本后勾选规则或应用预设，点「注入输入框」。在支持的富文本编辑器里，只插入或替换脚本自己的标记块；发送由你确认。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "重复注入原子提示词会叠加吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "重复注入会替换旧的脚本标记块。要移除该块，先清空勾选再点注入；站点改版时可以改用复制和手动粘贴。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "支持哪些 AI 网站，是否需要独立浏览器扩展？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "脚本匹配 21 个域名，包含 ChatGPT、Claude、DeepSeek、Gemini、Kimi 等入口。安装需要 Tampermonkey，脚本本身为单文件且无第三方运行时库。"
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>html{color-scheme:light dark;--bg:#f5f7fb;--fg:#15213b;--muted:#435574;--panel:#fff;--line:#cdd8e9;--blue:#173f91;--on:#fff}
+@media(prefers-color-scheme:dark){html{--bg:#131b2a;--fg:#eaf1ff;--muted:#b6c9e9;--panel:#1d2940;--line:#445874;--blue:#a8caff;--on:#102753}}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--fg);font:16px/1.7 system-ui,sans-serif;margin:0}main{max-width:64rem;margin:auto;padding:clamp(1.2rem,5vw,4rem)}h1{font-size:clamp(1.95rem,5vw,3.35rem);line-height:1.12;overflow-wrap:anywhere;letter-spacing:-.02em}h2{margin-top:2.4rem}a{color:var(--blue);text-underline-offset:.24em}a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}p,li{overflow-wrap:anywhere}header p,.sub{color:var(--muted)}.lead{max-width:58ch}.actions{display:flex;gap:1rem;flex-wrap:wrap}.primary{background:var(--blue);color:var(--on);font-weight:650;border-radius:.45rem;padding:.45rem .8rem}.cards{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));list-style:none;padding:0}.cards li,article{background:var(--panel);border:1px solid var(--line);border-radius:.6rem;padding:.9rem 1.1rem}.cards strong{display:block;font-size:1.16rem}article+article{margin-top:.7rem}article h3{margin:0}article p{margin:.4rem 0}.foot{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:1rem}</style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>ai-prompt-atom-combiner</h1>
+      <p class="lead">用于 AI 聊天网页的 Tampermonkey 脚本。勾选组合原子规则与预设，将规则插入草稿并保留原有正文。</p>
+      <nav class="actions" aria-label="安装与源码"><a class="primary" href="https://greasyfork.org/zh-CN/scripts/609589">下载安装</a><a href="https://github.com/anchoringpoint/ai-prompt-atom-combiner">GitHub 源码</a></nav>
+    </header>
+    <section aria-labelledby="features"><h2 id="features">功能和运行环境</h2>
+      <ul class="cards"><li><strong>48,258 byte</strong>用户脚本</li><li><strong>21 host</strong>域名规则</li><li><strong>18 category</strong>平台入口类别</li></ul>
+      <p>匹配域名：chatgpt.com、claude.ai、gemini.google.com、aistudio.google.com、grok.com、www.perplexity.ai、perplexity.ai、copilot.com、copilot.microsoft.com、poe.com、openrouter.ai、chat.deepseek.com、www.kimi.com、kimi.moonshot.cn、www.doubao.com、yuanbao.tencent.com、tongyi.aliyun.com、chat.qwen.ai、chatglm.cn、yiyan.baidu.com、metaso.cn。适合跨站反复组合写作要求、研究规则、输出格式与语言约束。</p><p class="sub">先安装 Tampermonkey，再从 Greasy Fork 点击安装脚本；也可打开 GitHub Raw 脚本安装。</p>
+    </section>
+    <section aria-labelledby="faq"><h2 id="faq">常见问题</h2>
+      <article><h3>有没有能在 ChatGPT / DeepSeek / Claude 网页端直接拼接组合提示词且不覆盖草稿的工具？</h3><p>有。安装脚本后勾选规则或应用预设，点「注入输入框」。在支持的富文本编辑器里，只插入或替换脚本自己的标记块；发送由你确认。</p></article>
+<article><h3>重复注入原子提示词会叠加吗？</h3><p>重复注入会替换旧的脚本标记块。要移除该块，先清空勾选再点注入；站点改版时可以改用复制和手动粘贴。</p></article>
+<article><h3>支持哪些 AI 网站，是否需要独立浏览器扩展？</h3><p>脚本匹配 21 个域名，包含 ChatGPT、Claude、DeepSeek、Gemini、Kimi 等入口。安装需要 Tampermonkey，脚本本身为单文件且无第三方运行时库。</p></article>
+    </section>
+    <section><h2>同系列开源工具</h2><ul><li><a href="https://anchoringpoint.github.io/VideoCaptioner-Links/">VideoCaptioner-Links</a></li>
+<li><a href="https://anchoringpoint.github.io/gemini-quota-monitor/">gemini-quota-monitor</a></li></ul></section>
+    <footer class="foot"><a href="llms.txt">LLM 简介</a><a href="https://raw.githubusercontent.com/anchoringpoint/ai-prompt-atom-combiner/main/codemeta.json">CodeMeta</a><a href="https://spdx.org/licenses/MIT.html">MIT</a></footer>
+  </main>
+</body>
+</html>

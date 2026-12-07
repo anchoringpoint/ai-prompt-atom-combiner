@@ -1,0 +1,57 @@
+{
+  "@context": [
+    "https://w3id.org/codemeta/3.0",
+    {
+      "schema": "https://schema.org/"
+    }
+  ],
+  "@type": "SoftwareSourceCode",
+  "name": "ai-prompt-atom-combiner",
+  "description": "用于 AI 聊天网页的 Tampermonkey 脚本。勾选组合原子规则与预设，将规则插入草稿并保留原有正文。",
+  "softwareVersion": "4.1",
+  "operatingSystem": "Windows, macOS, Linux",
+  "applicationCategory": "UtilitiesApplication",
+  "softwareRequirements": "支持 Tampermonkey 的桌面浏览器",
+  "license": "https://spdx.org/licenses/MIT.html",
+  "url": "https://anchoringpoint.github.io/ai-prompt-atom-combiner/",
+  "downloadUrl": "https://greasyfork.org/zh-CN/scripts/609589",
+  "codeRepository": "https://github.com/anchoringpoint/ai-prompt-atom-combiner",
+  "programmingLanguage": "JavaScript",
+  "keywords": [
+    "tampermonkey",
+    "userscript",
+    "prompt-engineering",
+    "chatgpt",
+    "deepseek",
+    "claude",
+    "gemini",
+    "greasyfork",
+    "productivity"
+  ],
+  "schema:featureList": [
+    "自由勾选原子规则，预设联动切换，也能自定义分组",
+    "对支持的富文本编辑器，用 DOM Range 插入或幂等替换标记规则块，保留原有正文及格式",
+    "21 条域名匹配规则，覆盖 18 类 AI 网页端入口",
+    "单文件脚本，无第三方运行时库，通过 Tampermonkey 安装"
+  ],
+  "schema:additionalProperty": [
+    {
+      "@type": "schema:PropertyValue",
+      "name": "用户脚本",
+      "value": 48258,
+      "unitText": "byte"
+    },
+    {
+      "@type": "schema:PropertyValue",
+      "name": "域名规则",
+      "value": 21,
+      "unitText": "host"
+    },
+    {
+      "@type": "schema:PropertyValue",
+      "name": "平台入口类别",
+      "value": 18,
+      "unitText": "category"
+    }
+  ]
+}
