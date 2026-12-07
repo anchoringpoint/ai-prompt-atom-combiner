@@ -5,7 +5,7 @@
 ## 安装
 
 1. 在浏览器中安装 [Tampermonkey](https://www.tampermonkey.net/)。
-2. 打开 [GitHub Raw 安装链接](https://raw.githubusercontent.com/anchoringpoint/ai-prompt-atom-combiner/main/ai-prompt-atom-combiner.user.js)，在 Tampermonkey 的确认页面点击「安装」。
+2. 打开 [Greasy Fork 脚本页面](https://greasyfork.org/zh-CN/scripts/609589-ai-prompt-%E5%8E%9F%E5%AD%90%E8%A7%84%E5%88%99%E7%BB%84%E5%90%88%E5%99%A8-v4-1-%E6%94%AF%E6%8C%81%E8%87%AA%E5%AE%9A%E4%B9%89%E5%8E%9F%E5%AD%90%E8%AF%8D-%E9%A2%84%E8%AE%BE%E4%B8%8E%E5%88%86%E7%BB%84) 并点击「安装此脚本」，或直接打开 [GitHub Raw 安装链接](https://raw.githubusercontent.com/anchoringpoint/ai-prompt-atom-combiner/main/ai-prompt-atom-combiner.user.js)。在 Tampermonkey 的确认页面点击「安装」。
 3. 打开或刷新下表中的网站，点击右上角的「⚡ 原子提示词」展开面板。
 
 ## 使用
