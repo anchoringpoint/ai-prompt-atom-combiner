@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AI Prompt 原子规则组合器 v4.1（支持自定义原子词、预设与分组）
 // @namespace    https://github.com/anchoringpoint/ai-prompt-atom-combiner
-// @version      4.1
+// @version      4.1.1
 // @description  在 AI 聊天页面组合和插入自定义提示词，支持预设、分组和可拖动的折叠面板
 // @author       anchoringpoint
 // @license      MIT
@@ -224,12 +224,13 @@
             line-height: 1.35 !important;
             box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45) !important;
             width: 340px !important;
+            max-width: calc(100vw - 24px) !important;
             max-height: 82vh !important;
             overflow-y: auto !important;
             box-sizing: border-box !important;
             text-align: left !important;
         }
-        #prompt-combo-bar.collapsed {
+        #prompt-combo-bar.pcb-collapsed {
             padding: 5px 9px !important;
             width: auto !important;
             overflow: hidden !important;
@@ -277,7 +278,7 @@
         }
         .pcb-icon-btn:hover { color: #fff !important; background: rgba(255,255,255,0.1) !important; }
         .pcb-icon-btn.active { color: #60a5fa !important; }
-        #prompt-combo-bar.collapsed .pcb-settings-btn { display: none !important; }
+        #prompt-combo-bar.pcb-collapsed .pcb-settings-btn { display: none !important; }
 
         .pcb-body {
             margin-top: 6px !important;
@@ -285,8 +286,8 @@
             flex-direction: column !important;
             gap: 6px !important;
         }
-        #prompt-combo-bar.collapsed .pcb-body,
-        #prompt-combo-bar.settings-open .pcb-body {
+        #prompt-combo-bar.pcb-collapsed .pcb-body,
+        #prompt-combo-bar.pcb-settings-open .pcb-body {
             display: none !important;
         }
         .pcb-presets {
@@ -373,15 +374,15 @@
         .pcb-btn-green { background: #059669 !important; color: #fff !important; }
         .pcb-btn-red { background: #dc2626 !important; color: #fff !important; }
 
-        .pcb-settings-panel {
+        #prompt-combo-bar .pcb-settings-panel {
             margin-top: 6px !important;
-            display: none;
+            display: none !important;
             flex-direction: column !important;
             gap: 8px !important;
             border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
             padding-top: 6px !important;
         }
-        #prompt-combo-bar.settings-open:not(.collapsed) .pcb-settings-panel {
+        #prompt-combo-bar.pcb-settings-open:not(.pcb-collapsed) .pcb-settings-panel {
             display: flex !important;
         }
         .pcb-tabs {
@@ -540,7 +541,7 @@
     ]);
 
     const settingsPanel = h('div', { className: 'pcb-settings-panel' });
-    const container = h('div', { id: 'prompt-combo-bar', className: 'collapsed' }, [header, mainBody, settingsPanel]);
+    const container = h('div', { id: 'prompt-combo-bar', className: 'pcb-collapsed' }, [header, mainBody, settingsPanel]);
 
     let presetButtons = [];
     let selectedRuleIds = new Set();
@@ -625,12 +626,13 @@
     function toggleSettings(forceState) {
         isSettingsOpen = typeof forceState === 'boolean' ? forceState : !isSettingsOpen;
         settingsBtn.classList.toggle('active', isSettingsOpen);
-        container.classList.toggle('settings-open', isSettingsOpen);
+        container.classList.toggle('pcb-settings-open', isSettingsOpen);
         if (isSettingsOpen) {
             renderSettingsContent();
         } else {
             renderMainTagsAndPresets();
         }
+        keepPanelInViewport();
     }
 
     settingsBtn.addEventListener('click', (e) => {
@@ -971,6 +973,13 @@
         container.style.setProperty('right', 'auto', 'important');
     }
 
+    function keepPanelInViewport() {
+        const rect = container.getBoundingClientRect();
+        if (rect.right > window.innerWidth || rect.bottom > window.innerHeight) {
+            applyPosition(rect.left, rect.top);
+        }
+    }
+
     const savedPos = storageGet(POS_KEY, null);
     if (savedPos && typeof savedPos.left === 'number' && typeof savedPos.top === 'number') {
         applyPosition(savedPos.left, savedPos.top);
@@ -1022,14 +1031,9 @@
             hasMoved = false;
             return;
         }
-        const isCollapsed = container.classList.toggle('collapsed');
+        const isCollapsed = container.classList.toggle('pcb-collapsed');
         toggleBtn.textContent = isCollapsed ? '+' : '−';
-        if (!isCollapsed) {
-            const rect = container.getBoundingClientRect();
-            if (rect.right > window.innerWidth) {
-                applyPosition(window.innerWidth - rect.width - 12, rect.top);
-            }
-        }
+        if (!isCollapsed) keepPanelInViewport();
     });
 
     clearBtn.addEventListener('click', () => {
