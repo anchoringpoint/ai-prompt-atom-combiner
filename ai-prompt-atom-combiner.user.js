@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         AI Prompt 原子规则组合器 v4.1（支持自定义原子词、预设与分组）
 // @namespace    https://github.com/anchoringpoint/ai-prompt-atom-combiner
-// @version      4.1.1
+// @version      4.1.2
 // @description  在 AI 聊天页面组合和插入自定义提示词，支持预设、分组和可拖动的折叠面板
 // @author       anchoringpoint
 // @license      MIT
@@ -545,6 +545,7 @@
 
     let presetButtons = [];
     let selectedRuleIds = new Set();
+    let selectionClearedAfterInjection = false;
 
     function syncUIState() {
         countBadge.textContent = String(selectedRuleIds.size);
@@ -580,6 +581,7 @@
                     h('span', { textContent: rule.label })
                 ]);
                 checkbox.addEventListener('change', () => {
+                    selectionClearedAfterInjection = false;
                     if (checkbox.checked) selectedRuleIds.add(rule.id);
                     else selectedRuleIds.delete(rule.id);
                     syncUIState();
@@ -599,6 +601,7 @@
                 textContent: preset.name,
                 onClick: () => {
                     const currentlyActive = btn.classList.contains('active');
+                    selectionClearedAfterInjection = false;
                     selectedRuleIds.clear();
                     if (!currentlyActive) {
                         preset.ids.forEach(id => {
@@ -1037,6 +1040,7 @@
     });
 
     clearBtn.addEventListener('click', () => {
+        selectionClearedAfterInjection = false;
         selectedRuleIds.clear();
         syncUIState();
     });
@@ -1093,7 +1097,7 @@
 
     function updateContentEditable(el, combined) {
         const selection = document.getSelection();
-        if (!selection) return;
+        if (!selection) return false;
 
         el.focus();
         const range = document.createRange();
@@ -1112,13 +1116,13 @@
                 break;
             }
         }
-        if (!combined && !hasRuleBlock) return;
+        if (!combined && !hasRuleBlock) return false;
 
         // Keep the separator inside the marked range so replacing it leaves the draft intact.
         const text = combined ? `${ZW_START}${combined}\n\n${ZW_END}` : '';
         selection.removeAllRanges();
         selection.addRange(range);
-        if (text ? document.execCommand('insertText', false, text) : document.execCommand('delete')) return;
+        if (text ? document.execCommand('insertText', false, text) : document.execCommand('delete')) return true;
 
         range.deleteContents();
         if (text) {
@@ -1133,26 +1137,33 @@
             bubbles: true,
             inputType: text ? 'insertText' : 'deleteContentBackward'
         }));
+        return true;
     }
 
     injectBtn.addEventListener('click', () => {
         const combined = getSelectedCombinedText();
+        if (!combined && selectionClearedAfterInjection) return;
         const inputEl = findInputElement();
         if (!inputEl) {
             alert('未找到当前页面的输入框，请先点击一下输入框再试，或点击“复制”后手动粘贴。');
             return;
         }
 
-        if (inputEl.tagName !== 'TEXTAREA' && inputEl.tagName !== 'INPUT') {
-            updateContentEditable(inputEl, combined);
+        if (inputEl.tagName === 'TEXTAREA' || inputEl.tagName === 'INPUT') {
+            const blockRegex = new RegExp(`^${ZW_START}[\\s\\S]*?${ZW_END}\\s*`);
+            const currentText = inputEl.value.trim().replace(blockRegex, '').trim();
+            const ruleBlock = combined ? `${ZW_START}${combined}${ZW_END}\n\n` : '';
+            inputEl.focus();
+            setNativeValue(inputEl, ruleBlock + currentText);
+        } else if (!updateContentEditable(inputEl, combined)) {
             return;
         }
 
-        const blockRegex = new RegExp(`^${ZW_START}[\\s\\S]*?${ZW_END}\\s*`);
-        const currentText = inputEl.value.trim().replace(blockRegex, '').trim();
-        const ruleBlock = combined ? `${ZW_START}${combined}${ZW_END}\n\n` : '';
-        inputEl.focus();
-        setNativeValue(inputEl, ruleBlock + currentText);
+        if (combined) {
+            selectionClearedAfterInjection = true;
+            selectedRuleIds.clear();
+            syncUIState();
+        }
     });
 
     function ensureMounted() {
